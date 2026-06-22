@@ -1,0 +1,22 @@
+spring:
+  application:
+    name=BankingApplication
+  datasource:
+    url: jdbc:mysql://localhost:3306/BankingSystem
+    username: root
+    password: bharathff15
+    driverClassName: com.mysql.cj.jdbc.Driver
+  jpa:
+    show-sql: true
+  hibernate:
+    ddl-auto: update
+  properties:
+    hibernate:
+      dialect: org.hibernate.dialect.MySQLDialect
+  kafka:
+    bootstrap-servers: localhost:9094
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    properties:
+      spring.jackson.serialization.write-dates-as-timestamps: false
